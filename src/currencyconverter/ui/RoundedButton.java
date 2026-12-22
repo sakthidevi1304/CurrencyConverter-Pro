@@ -40,7 +40,7 @@ public class RoundedButton extends JButton {
         setBorderPainted(false);
         setOpaque(false);
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        setFont(new Font("Segoe UI", Font.BOLD, 14));
+        setFont(new Font("Constantia", Font.BOLD, 14));
         setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         installListeners();
     }

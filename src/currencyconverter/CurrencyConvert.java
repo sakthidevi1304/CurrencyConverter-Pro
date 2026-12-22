@@ -36,7 +36,7 @@ public final class CurrencyConvert extends JFrame {
 
     private GradientPanel header;
     private JLabel titleLabel, dateLabel, timeLabel, statusDotLabel, connectionLabel;
-    private RoundedButton themeButton, settingsButton;
+    private RoundedButton themeButton, settingsButton, helpButton;
 
     private JPanel bodyPanel;
     private ShadowPanel converterCard, resultCard, historyCard;
@@ -44,7 +44,7 @@ public final class CurrencyConvert extends JFrame {
     private RoundedTextField amountField, searchField;
     private RoundedComboBox<Currency> fromCombo, toCombo;
     private RoundedButton swapButton, convertButton, clearButton, refreshButton,
-            copyButton, exportButton, favoriteButton;
+            copyButton, exportButton, favoriteButton, statsButton, calcButton, historyClearButton;
     private LoadingSpinner spinner;
     private JLabel loadingLabel;
 
@@ -98,13 +98,14 @@ public final class CurrencyConvert extends JFrame {
         Graphics2D g2 = image.createGraphics();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        g2.setPaint(new GradientPaint(0, 0, new Color(0x2563EB), size, size, new Color(0x3B82F6)));
+        g2.setColor(new Color(0x63477D));
         g2.fillRoundRect(0, 0, size, size, 18, 18);
         g2.setColor(Color.WHITE);
         g2.setFont(new Font("Segoe UI", Font.BOLD, 34));
         FontMetrics fm = g2.getFontMetrics();
         String glyph = "\u20B9";
-        g2.drawString(glyph, (size - fm.stringWidth(glyph)) / 2, (size - fm.getHeight()) / 2 + fm.getAscent());
+        g2.drawString(glyph, (size - fm.stringWidth(glyph)) / 2,
+                (size - fm.getHeight()) / 2 + fm.getAscent());
         g2.dispose();
         return image;
     }
@@ -113,8 +114,8 @@ public final class CurrencyConvert extends JFrame {
     
     private void buildHeader() {
         header = new GradientPanel(new BorderLayout());
-        header.setBorder(BorderFactory.createEmptyBorder(16, 26, 16, 22));
-        header.setPreferredSize(new Dimension(0, 86));
+        header.setBorder(BorderFactory.createEmptyBorder(18, 26, 2, 22));
+        header.setPreferredSize(new Dimension(0, 70));
 
         JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 0));
         left.setOpaque(false);
@@ -127,11 +128,11 @@ public final class CurrencyConvert extends JFrame {
         titles.setLayout(new BoxLayout(titles, BoxLayout.Y_AXIS));
 
         titleLabel = new JLabel(APP_TITLE);
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        titleLabel.setFont(new Font("Constantia", Font.BOLD, 24));
         titleLabel.setForeground(Color.WHITE);
 
         JLabel subtitle = new JLabel("Live exchange rates for 35 world currencies");
-        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subtitle.setFont(new Font("Constantia", Font.PLAIN, 12));
         subtitle.setForeground(new Color(255, 255, 255, 200));
 
         titles.add(titleLabel);
@@ -146,11 +147,11 @@ public final class CurrencyConvert extends JFrame {
         clock.setOpaque(false);
         clock.setLayout(new BoxLayout(clock, BoxLayout.Y_AXIS));
         dateLabel = new JLabel("", SwingConstants.RIGHT);
-        dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        dateLabel.setFont(new Font("Constantia", Font.PLAIN, 12));
         dateLabel.setForeground(new Color(255, 255, 255, 210));
         dateLabel.setAlignmentX(RIGHT_ALIGNMENT);
         timeLabel = new JLabel("", SwingConstants.RIGHT);
-        timeLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        timeLabel.setFont(new Font("Constantia", Font.BOLD, 16));
         timeLabel.setForeground(Color.WHITE);
         timeLabel.setAlignmentX(RIGHT_ALIGNMENT);
         clock.add(dateLabel);
@@ -161,10 +162,10 @@ public final class CurrencyConvert extends JFrame {
         GlassPanel connection = new GlassPanel(new FlowLayout(FlowLayout.CENTER, 7, 6));
         connection.setPreferredSize(new Dimension(112, 36));
         statusDotLabel = new JLabel("\u25CF");
-        statusDotLabel.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        statusDotLabel.setForeground(new Color(0xF59E0B));
+        statusDotLabel.setFont(new Font("Constantia", Font.BOLD, 15));
+        statusDotLabel.setForeground(new Color(0xB49ACB));
         connectionLabel = new JLabel("Checking");
-        connectionLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        connectionLabel.setFont(new Font("Constantia", Font.BOLD, 13));
         connectionLabel.setForeground(Color.WHITE);
         connection.add(statusDotLabel);
         connection.add(connectionLabel);
@@ -179,7 +180,7 @@ public final class CurrencyConvert extends JFrame {
         settingsButton.addActionListener(e -> openSettings());
         right.add(settingsButton);
 
-        RoundedButton helpButton = headerButton("?", "Help and keyboard shortcuts");
+        helpButton = headerButton("?", "Help and keyboard shortcuts");
         helpButton.setPreferredSize(new Dimension(44, 36));
         helpButton.addActionListener(e -> openHelp());
         right.add(helpButton);
@@ -190,18 +191,12 @@ public final class CurrencyConvert extends JFrame {
     }
 
     private RoundedButton headerButton(String text, String tooltip) {
-    RoundedButton button = new RoundedButton(text, RoundedButton.Variant.GHOST);
+    RoundedButton button = new RoundedButton(text, RoundedButton.Variant.PRIMARY);
     button.setToolTipText(tooltip);
-    button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+    button.setFont(new Font("Constantia", Font.BOLD, 13));
 
-    // Header buttons: keep white text and use blue hover background
-    button.applyPalette(
-            new Color(0x2563EB),   // primary / hover tint source
-            new Color(0x60A5FA),   // accent
-            new Color(0x1D4ED8),   // surface
-            Color.WHITE,            // text
-            null                    // no border
-    );
+    ThemeManager.Palette p = themeManager.getPalette();
+    button.applyPalette(p.primary, p.accent, p.card, p.text, p.border);
 
     button.setPreferredSize(new Dimension(96, 36));
     return button;
@@ -237,7 +232,7 @@ public final class CurrencyConvert extends JFrame {
         searchRow.setOpaque(false);
         searchRow.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
         searchField = new RoundedTextField("Search currency, code or country \u2014 try \"ind\", \"aus\", \"uni\"");
-        searchField.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        searchField.setFont(new Font("Constantia", Font.PLAIN, 14));
         searchField.setToolTipText("Filters both currency lists as you type");
         searchField.getDocument().addDocumentListener(new SimpleDocumentListener(this::applySearchFilter));
         searchRow.add(searchField, BorderLayout.CENTER);
@@ -249,7 +244,7 @@ public final class CurrencyConvert extends JFrame {
         inner.add(row(amountLabel));
         inner.add(Box.createVerticalStrut(7));
         amountField = new RoundedTextField("Enter Amount");
-        amountField.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        amountField.setFont(new Font("Constantia", Font.BOLD, 20));
         amountField.setToolTipText("Digits only, greater than zero");
         amountField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 52));
         amountField.setPreferredSize(new Dimension(100, 52));
@@ -283,7 +278,7 @@ public final class CurrencyConvert extends JFrame {
 
         c.gridx = 1; c.weightx = 0; c.insets = new Insets(0, 14, 6, 14);
         swapButton = new RoundedButton("Swap", RoundedButton.Variant.SECONDARY);
-        swapButton.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        swapButton.setFont(new Font("Constantia", Font.BOLD, 20));
         swapButton.setPreferredSize(new Dimension(80, 48));
         swapButton.setArc(24);
         swapButton.setToolTipText("Swap currencies");
@@ -308,7 +303,7 @@ public final class CurrencyConvert extends JFrame {
         a.gridy = 0; a.gridx = 0; a.weightx = 1; a.insets = new Insets(0, 0, 0, 10);
 
         convertButton = new RoundedButton("Convert", RoundedButton.Variant.PRIMARY);
-        convertButton.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        convertButton.setFont(new Font("Constantia", Font.BOLD, 16));
         convertButton.setPreferredSize(new Dimension(100, 50));
         convertButton.setArc(18);
         convertButton.setToolTipText("Convert (Ctrl + Enter)");
@@ -351,7 +346,7 @@ public final class CurrencyConvert extends JFrame {
         loadingRow.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
         spinner = new LoadingSpinner();
         loadingLabel = new JLabel("Fetching latest exchange rates\u2026");
-        loadingLabel.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        loadingLabel.setFont(new Font("Constantia", Font.PLAIN, 13));
         loadingLabel.setVisible(false);
         loadingRow.add(spinner);
         loadingRow.add(loadingLabel);
@@ -399,16 +394,16 @@ public final class CurrencyConvert extends JFrame {
         texts.setLayout(new BoxLayout(texts, BoxLayout.Y_AXIS));
 
         resultCaption = new JLabel("Converted Amount");
-        resultCaption.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        resultCaption.setFont(new Font("Constantia", Font.BOLD, 12));
 
         resultValueLabel = new JLabel("\u2014");
-        resultValueLabel.setFont(new Font("Segoe UI", Font.BOLD, 34));
+        resultValueLabel.setFont(new Font("Constantia", Font.BOLD, 34));
 
         resultRateLabel = new JLabel("Enter an amount and press Convert to see the live rate");
-        resultRateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        resultRateLabel.setFont(new Font("Constantia", Font.PLAIN, 14));
 
         resultUpdatedLabel = new JLabel("Last updated \u2014");
-        resultUpdatedLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        resultUpdatedLabel.setFont(new Font("Constantia", Font.PLAIN, 12));
 
         texts.add(resultCaption);
         texts.add(Box.createVerticalStrut(4));
@@ -457,20 +452,20 @@ public final class CurrencyConvert extends JFrame {
         JPanel head = new JPanel(new BorderLayout());
         head.setOpaque(false);
         historyTitle = new JLabel("Recent Conversions");
-        historyTitle.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        historyTitle.setFont(new Font("Constantia", Font.BOLD, 16));
 
-        RoundedButton clearHistory = new RoundedButton("Clear", RoundedButton.Variant.SECONDARY);
-        clearHistory.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        clearHistory.setPreferredSize(new Dimension(62, 28));
-        clearHistory.setToolTipText("Remove all stored conversions");
-        clearHistory.addActionListener(e -> {
+        historyClearButton = new RoundedButton("Clear", RoundedButton.Variant.SECONDARY);
+        historyClearButton.setFont(new Font("Constantia", Font.BOLD, 12));
+        historyClearButton.setPreferredSize(new Dimension(62, 28));
+        historyClearButton.setToolTipText("Remove all stored conversions");
+        historyClearButton.addActionListener(e -> {
             historyManager.clear();
             refreshHistory();
             Toast.show(this, "History cleared", Toast.Type.INFO);
         });
 
         head.add(historyTitle, BorderLayout.WEST);
-        head.add(clearHistory, BorderLayout.EAST);
+        head.add(historyClearButton, BorderLayout.EAST);
 
         historyList = new JPanel();
         historyList.setOpaque(false);
@@ -480,11 +475,11 @@ public final class CurrencyConvert extends JFrame {
 
         JPanel footer = new JPanel(new GridLayout(1, 2, 8, 0));
         footer.setOpaque(false);
-        RoundedButton statsButton = new RoundedButton("Statistics", RoundedButton.Variant.SECONDARY);
+        statsButton = new RoundedButton("Statistics", RoundedButton.Variant.SECONDARY);
         statsButton.setPreferredSize(new Dimension(10, 38));
         statsButton.setToolTipText("Usage statistics and most used currencies");
         statsButton.addActionListener(e -> openStatistics());
-        RoundedButton calcButton = new RoundedButton("Calculator", RoundedButton.Variant.SECONDARY);
+        calcButton = new RoundedButton("Calculator", RoundedButton.Variant.SECONDARY);
         calcButton.setPreferredSize(new Dimension(10, 38));
         calcButton.setToolTipText("Open the mini calculator");
         calcButton.addActionListener(e -> openCalculator());
@@ -503,16 +498,16 @@ public final class CurrencyConvert extends JFrame {
         statusBar.setBorder(BorderFactory.createEmptyBorder(9, 26, 9, 26));
 
         statusReadyLabel = new JLabel("Ready");
-        statusReadyLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        statusReadyLabel.setFont(new Font("Constantia", Font.PLAIN, 12));
 
         JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 18, 0));
         right.setOpaque(false);
         statusApiLabel = new JLabel("API: checking\u2026");
-        statusApiLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        statusApiLabel.setFont(new Font("Constantia", Font.PLAIN, 12));
         statusVersionLabel = new JLabel("Version " + VERSION);
-        statusVersionLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        statusVersionLabel.setFont(new Font("Constantia", Font.PLAIN, 12));
         JLabel about = new JLabel("About");
-        about.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        about.setFont(new Font("Constantia", Font.BOLD, 12));
         about.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         about.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) { openAbout(); }
@@ -528,7 +523,7 @@ public final class CurrencyConvert extends JFrame {
 
     private JLabel fieldLabel(String text) {
         JLabel label = new JLabel(text);
-        label.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        label.setFont(new Font("Constantia", Font.BOLD, 14));
         return label;
     }
 
@@ -571,17 +566,18 @@ public final class CurrencyConvert extends JFrame {
         statusApiLabel.setForeground(p.subText);
         statusVersionLabel.setForeground(p.subText);
 
-        amountField.applyPalette(p.dark ? p.background : new Color(0xF8FAFC), p.border, p.primary, p.text, p.subText);
-        searchField.applyPalette(p.dark ? p.background : new Color(0xF8FAFC), p.border, p.primary, p.text, p.subText);
-        fromCombo.applyPalette(p.dark ? p.background : new Color(0xF8FAFC), p.border, p.text, p.primary);
-        toCombo.applyPalette(p.dark ? p.background : new Color(0xF8FAFC), p.border, p.text, p.primary);
+        amountField.applyPalette(p.dark ? p.background : p.card, p.border, p.primary, p.text, p.subText);
+        searchField.applyPalette(p.dark ? p.background : p.card, p.border, p.primary, p.text, p.subText);
+        fromCombo.applyPalette(p.dark ? p.background : p.card, p.border, p.text, p.primary);
+        toCombo.applyPalette(p.dark ? p.background : p.card, p.border, p.text, p.primary);
         historyScroll.applyPalette(p.scrollThumb);
         spinner.setColor(p.primary);
 
         boolean animations = settings.getBoolean(SettingsManager.KEY_ANIMATIONS);
         for (RoundedButton button : new RoundedButton[]{convertButton, clearButton, refreshButton,
-                swapButton, copyButton, exportButton, favoriteButton}) {
-            button.applyPalette(p.primary, p.accent, p.dark ? p.background : new Color(0xF1F5F9), p.text, p.border);
+                swapButton, copyButton, exportButton, favoriteButton, statsButton, calcButton, historyClearButton,
+                themeButton, settingsButton, helpButton}) {
+            button.applyPalette(p.primary, p.accent, p.dark ? p.background : p.card, p.text, p.border);
             button.setAnimationsEnabled(animations);
         }
 
@@ -913,10 +909,10 @@ public final class CurrencyConvert extends JFrame {
             if (parts.length != 2) continue;
             RoundedButton chip = new RoundedButton("" + parts[0] + "->" + parts[1],
                     RoundedButton.Variant.SECONDARY);
-            chip.setFont(new Font("Segoe UI", Font.BOLD, 12));
+            chip.setFont(new Font("Constantia", Font.BOLD, 12));
             chip.setPreferredSize(new Dimension(140, 36));
             chip.setArc(18);
-            chip.applyPalette(p.primary, p.accent, p.dark ? p.background : new Color(0xF1F5F9), p.text, p.border);
+            chip.applyPalette(p.primary, p.accent, p.dark ? p.background : p.card, p.text, p.border);
             chip.setToolTipText("Convert " + parts[0] + " to " + parts[1] + " right click to remove");
             chip.addActionListener(e -> {
                 searchField.setText("");
@@ -956,11 +952,11 @@ public final class CurrencyConvert extends JFrame {
             icon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 34));
             icon.setAlignmentX(CENTER_ALIGNMENT);
             historyEmptyLabel = new JLabel("No conversions yet");
-            historyEmptyLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
+            historyEmptyLabel.setFont(new Font("Constantia", Font.BOLD, 14));
             historyEmptyLabel.setForeground(p.subText);
             historyEmptyLabel.setAlignmentX(CENTER_ALIGNMENT);
             JLabel hint = new JLabel("Your last 20 conversions appear here");
-            hint.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+            hint.setFont(new Font("Constantia", Font.PLAIN, 12));
             hint.setForeground(p.subText);
             hint.setAlignmentX(CENTER_ALIGNMENT);
 
@@ -974,7 +970,7 @@ public final class CurrencyConvert extends JFrame {
             DecimalFormat money = new DecimalFormat("#,##0.00");
             for (ConversionRecord record : historyManager.getRecords()) {
                 RoundedPanel item = new RoundedPanel(new BorderLayout(10, 0), 14);
-                item.setFill(p.dark ? p.background : new Color(0xF8FAFC));
+                item.setFill(p.dark ? p.background : p.card);
                 item.setBorderColor(p.border);
                 item.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
                 item.setMaximumSize(new Dimension(Integer.MAX_VALUE, 62));
@@ -983,18 +979,18 @@ public final class CurrencyConvert extends JFrame {
                 left.setOpaque(false);
                 left.setLayout(new BoxLayout(left, BoxLayout.Y_AXIS));
                 JLabel pair = new JLabel(money.format(record.getAmount()) + " " + record.getFrom()
-                        + "  \u2192  " + record.getTo());
-                pair.setFont(new Font("Segoe UI", Font.BOLD, 13));
+                        + "  ->  " + record.getTo());
+                pair.setFont(new Font("Constantia", Font.BOLD, 13));
                 pair.setForeground(p.text);
                 JLabel time = new JLabel(record.getFormattedTime() + "  \u00B7  " + record.getFormattedDate());
-                time.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+                time.setFont(new Font("Constantia", Font.PLAIN, 11));
                 time.setForeground(p.subText);
                 left.add(pair);
                 left.add(Box.createVerticalStrut(2));
                 left.add(time);
 
                 JLabel value = new JLabel(money.format(record.getResult()), SwingConstants.RIGHT);
-                value.setFont(new Font("Segoe UI", Font.BOLD, 14));
+                value.setFont(new Font("Constantia", Font.BOLD, 14));
                 value.setForeground(p.primary);
 
                 item.add(left, BorderLayout.CENTER);
@@ -1032,7 +1028,7 @@ public final class CurrencyConvert extends JFrame {
 
     private void updateConnectionBadge() {
         boolean online = connectionManager.isOnline();
-        statusDotLabel.setForeground(online ? new Color(0x22C55E) : new Color(0xEF4444));
+        statusDotLabel.setForeground(online ? themeManager.getPalette().success : themeManager.getPalette().error);
         connectionLabel.setText(online ? "Online" : "Offline");
         statusApiLabel.setText(online
                 ? (api.hasApiKey() ? "API: exchangerate-api (key)" : "API: open.er-api (free)")
@@ -1102,7 +1098,7 @@ public final class CurrencyConvert extends JFrame {
         for (JCheckBox box : new JCheckBox[]{autoSave, animations, sound}) {
             box.setOpaque(false);
             box.setForeground(p.text);
-            box.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            box.setFont(new Font("Constantia", Font.PLAIN, 14));
         }
 
         form.add(settingLabel("Theme", p));       form.add(theme);
@@ -1114,7 +1110,7 @@ public final class CurrencyConvert extends JFrame {
         form.add(sound);                          form.add(new JLabel(""));
 
         JLabel heading = new JLabel("Settings");
-        heading.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        heading.setFont(new Font("Constantia", Font.BOLD, 20));
         heading.setForeground(p.text);
         heading.setBorder(BorderFactory.createEmptyBorder(0, 0, 16, 0));
 
@@ -1138,7 +1134,7 @@ public final class CurrencyConvert extends JFrame {
         });
 
         RoundedButton cancel = new RoundedButton("Cancel", RoundedButton.Variant.SECONDARY);
-        cancel.applyPalette(p.primary, p.accent, p.dark ? p.background : new Color(0xF1F5F9), p.text, p.border);
+        cancel.applyPalette(p.primary, p.accent, p.dark ? p.background : p.card, p.text, p.border);
         cancel.addActionListener(e -> dialog.dispose());
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
@@ -1156,7 +1152,7 @@ public final class CurrencyConvert extends JFrame {
 
     private JLabel settingLabel(String text, ThemeManager.Palette p) {
         JLabel label = new JLabel(text);
-        label.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        label.setFont(new Font("Constantia", Font.BOLD, 14));
         label.setForeground(p.text);
         return label;
     }
@@ -1207,9 +1203,9 @@ public final class CurrencyConvert extends JFrame {
         content.setBorder(BorderFactory.createEmptyBorder(22, 24, 20, 24));
 
         RoundedTextField display = new RoundedTextField("0");
-        display.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        display.setFont(new Font("Constantia", Font.BOLD, 22));
         display.setPreferredSize(new Dimension(280, 52));
-        display.applyPalette(p.dark ? p.background : new Color(0xF8FAFC), p.border, p.primary, p.text, p.subText);
+        display.applyPalette(p.dark ? p.background : p.card, p.border, p.primary, p.text, p.subText);
 
         JPanel pad = new JPanel(new GridLayout(4, 4, 8, 8));
         pad.setOpaque(false);
@@ -1218,7 +1214,7 @@ public final class CurrencyConvert extends JFrame {
         for (String key : keys) {
             RoundedButton button = new RoundedButton(key,
                     "=".equals(key) ? RoundedButton.Variant.PRIMARY : RoundedButton.Variant.SECONDARY);
-            button.applyPalette(p.primary, p.accent, p.dark ? p.background : new Color(0xF1F5F9), p.text, p.border);
+            button.applyPalette(p.primary, p.accent, p.dark ? p.background : p.card, p.text, p.border);
             button.setPreferredSize(new Dimension(60, 46));
             button.addActionListener(e -> {
                 if ("=".equals(key)) {

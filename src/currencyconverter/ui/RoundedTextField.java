@@ -19,7 +19,7 @@ public class RoundedTextField extends JTextField {
     public RoundedTextField(String placeholder) {
         this.placeholder = placeholder;
         setOpaque(false);
-        setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        setFont(new Font("Constantia", Font.PLAIN, 16));
         setBorder(BorderFactory.createEmptyBorder(11, 14, 11, 14));
         setForeground(new Color(0x1E293B));
         setCaretColor(new Color(0x2563EB));

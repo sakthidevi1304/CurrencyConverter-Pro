@@ -22,7 +22,7 @@ public class RoundedComboBox<E> extends JComboBox<E> {
     public RoundedComboBox(E[] items) {
         super(items);
         setOpaque(false);
-        setFont(new Font("Segoe UI", Font.PLAIN, 15));
+        setFont(new Font("Constantia", Font.PLAIN, 15));
         setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 8));
         setMaximumRowCount(10);
         setUI(new FlatComboUI());
@@ -107,7 +107,7 @@ public class RoundedComboBox<E> extends JComboBox<E> {
                                                       boolean isSelected, boolean cellHasFocus) {
             JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
             label.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
-            label.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+            label.setFont(new Font("Constantia", Font.PLAIN, 15));
             label.setOpaque(true);
             if (isSelected) {
                 label.setBackground(accent);

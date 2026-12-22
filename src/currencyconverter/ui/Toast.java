@@ -60,12 +60,12 @@ public final class Toast {
         ToastPanel(String message, Type type) {
             this.message = message;
             switch (type) {
-                case SUCCESS -> { accent = new Color(0x22C55E); glyph = "\u2713"; }
-                case WARNING -> { accent = new Color(0xF59E0B); glyph = "!"; }
-                case ERROR   -> { accent = new Color(0xEF4444); glyph = "\u2715"; }
-                default      -> { accent = new Color(0x3B82F6); glyph = "i"; }
+                case SUCCESS -> { accent = new Color(0x9C82B6); glyph = "\u2713"; }
+                case WARNING -> { accent = new Color(0xB49ACB); glyph = "!"; }
+                case ERROR   -> { accent = new Color(0x573B6F); glyph = "\u2715"; }
+                default      -> { accent = new Color(0x63477D); glyph = "i"; }
             }
-            setFont(new Font("Segoe UI", Font.BOLD, 14));
+            setFont(new Font("Constantia", Font.BOLD, 14));
         }
 
         @Override
@@ -87,7 +87,7 @@ public final class Toast {
             g2.fillRoundRect(0, 0, 5, getHeight(), 8, 8);
             g2.fillOval(18, getHeight() / 2 - 10, 20, 20);
             g2.setColor(Color.WHITE);
-            g2.setFont(new Font("Segoe UI", Font.BOLD, 12));
+            g2.setFont(new Font("Constantia", Font.BOLD, 12));
             FontMetrics gm = g2.getFontMetrics();
             g2.drawString(glyph, 28 - gm.stringWidth(glyph) / 2, getHeight() / 2 + 4);
 

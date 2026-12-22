@@ -2,6 +2,9 @@
 /build/
 /nbbuild/
 /nbdist/
+/dist/
+*.class
+*.log
 
 # Packaged application
 /installer/
@@ -17,12 +20,25 @@ theme.properties
 favorites.txt
 history.txt
 rates.cache
+*.local.properties
+*.local.json
 
 # NetBeans private files
 /nbproject/private/
 
-# Generated JAR
-/dist/*.jar
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+credentials*
+secrets*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.aws/
 
 # OS files
 .DS_Store

@@ -45,7 +45,7 @@ public final class SplashScreenWindow extends JWindow {
 
             int w = getWidth();
             int h = getHeight();
-            g2.setPaint(new GradientPaint(0, 0, new Color(0x1D4ED8), w, h, new Color(0x3B82F6)));
+            g2.setColor(new Color(0x63477D));
             g2.fillRoundRect(0, 0, w, h, 26, 26);
 
             g2.setColor(new Color(255, 255, 255, 26));
@@ -53,12 +53,12 @@ public final class SplashScreenWindow extends JWindow {
             g2.fillOval(-70, h - 90, 180, 180);
 
             g2.setColor(Color.WHITE);
-            g2.setFont(new Font("Segoe UI", Font.BOLD, 30));
+            g2.setFont(new Font("Constantia", Font.BOLD, 30));
             g2.drawString("Currency Converter", 46, 116);
-            g2.setFont(new Font("Segoe UI", Font.BOLD, 30));
+            g2.setFont(new Font("Constantia", Font.BOLD, 30));
             g2.drawString("Pro", 46, 152);
 
-            g2.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            g2.setFont(new Font("Constantia", Font.PLAIN, 13));
             g2.setColor(new Color(255, 255, 255, 200));
             g2.drawString("Real time exchange rates \u00B7 Version " + CurrencyConvert.VERSION, 46, 182);
 
@@ -67,7 +67,7 @@ public final class SplashScreenWindow extends JWindow {
             g2.setColor(Color.WHITE);
             g2.fillRoundRect(46, 214, (int) ((w - 92) * (progress / 100f)), 6, 6, 6);
 
-            g2.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+            g2.setFont(new Font("Constantia", Font.PLAIN, 12));
             g2.setColor(new Color(255, 255, 255, 190));
             g2.drawString("Loading exchange rate engine\u2026", 46, 244);
             g2.dispose();

@@ -13,7 +13,7 @@ import org.json.JSONObject;
 
 public final class CurrencyAPI {
 
-    private static final String API_KEY = "";
+    private static final String API_KEY = System.getenv("CURRENCY_CONVERTER_API_KEY");
 
     private static final String KEYED_ENDPOINT = "https://v6.exchangerate-api.com/v6/%s/latest/%s";
     private static final String FREE_ENDPOINT  = "https://open.er-api.com/v6/latest/%s";
@@ -77,7 +77,7 @@ public final class CurrencyAPI {
             writeCache(base, payload);
             return new RateResult(base, rates, LocalDateTime.now(), false);
         } catch (Exception online) {
-    online.printStackTrace();   
+    System.err.println("Exchange rate request failed; checking offline cache.");
 
     RateResult cached = readCache(base);
     if (cached != null) return cached;

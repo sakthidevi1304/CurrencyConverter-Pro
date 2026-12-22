@@ -51,17 +51,17 @@ public final class Dialogs {
             }
         };
         badge.setPreferredSize(new Dimension(42, 42));
-        badge.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        badge.setFont(new Font("Constantia", Font.BOLD, 18));
         badge.setForeground(accent);
         top.add(badge);
 
         JLabel heading = new JLabel(title);
-        heading.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        heading.setFont(new Font("Constantia", Font.BOLD, 17));
         heading.setForeground(palette.text);
         top.add(heading);
 
         JLabel text = new JLabel("<html><body style='width:300px'>" + escape(body) + "</body></html>");
-        text.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        text.setFont(new Font("Constantia", Font.PLAIN, 14));
         text.setForeground(palette.subText);
         text.setBorder(BorderFactory.createEmptyBorder(16, 4, 20, 4));
 

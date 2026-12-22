@@ -33,9 +33,9 @@ public final class ThemeManager {
             this.headerStart = new Color(headerStart);
             this.headerEnd = new Color(headerEnd);
             this.scrollThumb = new Color(scrollThumb);
-            this.success = new Color(0x22C55E);
-            this.warning = new Color(0xF59E0B);
-            this.error = new Color(0xEF4444);
+            this.success = new Color(0x9C82B6);
+            this.warning = new Color(0xB49ACB);
+            this.error = new Color(0x573B6F);
         }
     }
 
@@ -43,16 +43,17 @@ public final class ThemeManager {
     private static final Map<String, Palette> THEMES = new LinkedHashMap<>();
 
     static {
-        THEMES.put("Light",   new Palette("Light",   false, 0x2563EB, 0x3B82F6, 0xF4F7FC, 0xFFFFFF,
-                0x1E293B, 0x64748B, 0xE2E8F0, 0x2563EB, 0x3B82F6, 0xCBD5E1));
-        THEMES.put("Dark",    new Palette("Dark",    true,  0x3B82F6, 0x60A5FA, 0x1E293B, 0x334155,
-                0xF1F5F9, 0x94A3B8, 0x475569, 0x1E3A8A, 0x2563EB, 0x64748B));
-        THEMES.put("Blue",    new Palette("Blue",    false, 0x1D4ED8, 0x3B82F6, 0xEFF6FF, 0xFFFFFF,
-                0x172554, 0x475569, 0xDBEAFE, 0x1E40AF, 0x3B82F6, 0xBFDBFE));
-        THEMES.put("Emerald", new Palette("Emerald", false, 0x059669, 0x10B981, 0xF0FDF4, 0xFFFFFF,
-                0x064E3B, 0x4B5563, 0xD1FAE5, 0x047857, 0x10B981, 0xA7F3D0));
-        THEMES.put("Purple",  new Palette("Purple",  true,  0x7C3AED, 0xA855F7, 0x1B1533, 0x2A2246,
-                0xF3F0FF, 0xA79BC9, 0x3F3663, 0x5B21B6, 0x7C3AED, 0x5B4B8A));
+        // White and dark lavender are shared across both active themes.
+        THEMES.put("Light",   new Palette("Light",   false, 0x63477D, 0x81649B, 0xFFFFFF, 0xF7F4FA,
+                0x39284D, 0x756B80, 0xDDD5E5, 0x63477D, 0x63477D, 0xBBAFC7));
+        THEMES.put("Dark",    new Palette("Dark",    true,  0xB49ACB, 0xC8B5D9, 0x352642, 0x463354,
+                0xFFFFFF, 0xE0D6EA, 0x69577A, 0x352642, 0x352642, 0x897A98));
+        THEMES.put("Blue",    new Palette("Blue",    false, 0x326A91, 0x4B91B8, 0xF2F6F9, 0xFFFFFF,
+                0x1D3442, 0x687B87, 0xDCE6EC, 0x244C69, 0x326A91, 0xB9CBD5));
+        THEMES.put("Emerald", new Palette("Emerald", false, 0x16845B, 0x28A878, 0xF2F8F4, 0xFFFFFF,
+                0x18382B, 0x6C8074, 0xDCE9DF, 0x155B43, 0x16845B, 0xB9D1C1));
+        THEMES.put("Purple",  new Palette("Purple",  true,  0xA78BFA, 0xC4B5FD, 0x211D2B, 0x302A3B,
+                0xF5F1FA, 0xB8ADC5, 0x494154, 0x302044, 0x6D4B91, 0x746681));
     }
 
     private Palette current = THEMES.get("Light");
