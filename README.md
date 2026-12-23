@@ -2,6 +2,10 @@
 
 A simple desktop currency converter built with Java Swing.
 
+## Project page
+
+[Open the Currency Converter Pro documentation](https://sakthidevi1304.github.io/CurrencyConverter-Pro/)
+
 ## What is this?
 
 Currency Converter Pro helps you convert amounts between different currencies using live exchange rates.
@@ -33,4 +37,4 @@ That's it.
 
 ## Download
 
-[Download Currency Converter Pro](https://github.com/Sakthidevi123/CurrencyConverter-Pro/releases/latest)
+[Download Currency Converter Pro](https://github.com/sakthidevi1304/CurrencyConverter-Pro/releases/latest)
